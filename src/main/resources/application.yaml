@@ -1,0 +1,47 @@
+# Configurações gerais da aplicação.
+spring:
+  application:
+    name: achados-perdidos
+
+  # Configurações de conexão com o MySQL.
+  datasource:
+    url: jdbc:mysql://localhost:3306/achados_perdidos?createDatabaseIfNotExist=true&serverTimezone=America/Fortaleza
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Configurações do JPA e Hibernate.
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  # Limites para o envio de fotos.
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+# Configuração de autenticação JWT (chave em Base64).
+api:
+  security:
+    token:
+      secret: ${JWT_SECRET}
+
+# Configurações da aplicação.
+app:
+  # Pasta onde as fotos enviadas são guardadas.
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+
+  # Endereços do front-end autorizados a acessar a API (separados por vírgula).
+  cors:
+    origens: "${CORS_ORIGENS:http://localhost:3000,http://localhost:5173,http://localhost:4200}"
+
+  # Administrador criado automaticamente na primeira execução.
+  # Se ADMIN_EMAIL ou ADMIN_SENHA não forem informados, nenhum admin é criado.
+  admin:
+    nome: ${ADMIN_NOME:Administrador}
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}
