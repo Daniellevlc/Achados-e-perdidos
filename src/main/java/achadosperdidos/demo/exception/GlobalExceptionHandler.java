@@ -179,7 +179,7 @@ public class GlobalExceptionHandler {
             MaxUploadSizeExceededException erro) {
 
         return resposta(
-                HttpStatus.PAYLOAD_TOO_LARGE,
+                HttpStatus.CONTENT_TOO_LARGE,
                 "A foto excede o tamanho máximo de 5 MB."
         );
     }
@@ -205,5 +205,5 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Ocorreu um erro interno na API."
         );
-    }
+}
 }
