@@ -1,3 +1,4 @@
+
 package achadosperdidos.demo.security;
 
 // Importação do repositório de usuários.
@@ -42,39 +43,51 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-// Define as configurações de segurança da aplicação.
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
 
-    // Filtro responsável por validar os tokens JWT.
     private final SecurityFilter securityFilter;
 
     public SecurityConfiguration(SecurityFilter securityFilter) {
         this.securityFilter = securityFilter;
     }
 
-    // Configura as regras de acesso da API.
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         return http
 
-                // Desativa CSRF, pois a API utiliza autenticação por token.
+                // Desativa CSRF.
                 .csrf(csrf -> csrf.disable())
 
-                // Libera o front-end (configurado em app.cors.origens).
+                // Configuração CORS.
                 .cors(Customizer.withDefaults())
 
-                // Não mantém sessões no servidor.
+                // Aplicação sem sessões.
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
 
-                // Define quais rotas podem ser acessadas.
+                // Regras de acesso.
                 .authorizeHttpRequests(auth -> auth
 
-                        // Rotas públicas de cadastro, login e documentação.
+                        // Páginas e arquivos públicos do Front-end.
+                        .requestMatchers(
+                                "/",
+                                "/index.html",
+                                "/cadastro.html",
+                                "/login.html",
+                                "/publicar.html",
+                                "/meus-anuncios.html",
+                                "/**/*.html",
+                                "/css/**",
+                                "/js/**",
+                                "/assets/**",
+                                "/favicon.ico"
+                        ).permitAll()
+
+                        // Cadastro, login e documentação públicos.
                         .requestMatchers(
                                 "/auth/**",
                                 "/swagger-ui.html",
@@ -82,21 +95,25 @@ public class SecurityConfiguration {
                                 "/v3/api-docs/**"
                         ).permitAll()
 
-                        // Fotos públicas, para funcionarem em tags <img>.
+                        // Fotos públicas.
                         .requestMatchers(HttpMethod.GET, "/fotos/**").permitAll()
 
-                        // Qualquer usuário logado pode ver os próprios dados.
+                        // Dados do próprio usuário.
                         .requestMatchers("/usuarios/me").authenticated()
 
-                        // As demais rotas de usuários exigem administrador.
-                        .requestMatchers("/usuarios", "/usuarios/**").hasRole("ADMIN")
+                        // Rotas administrativas.
+                        .requestMatchers(
+                                "/usuarios",
+                                "/usuarios/**"
+                        ).hasRole("ADMIN")
 
-                        // Todas as demais rotas exigem autenticação.
+                        // Demais rotas exigem autenticação.
                         .anyRequest().authenticated()
                 )
 
-                // Respostas de erro de segurança no mesmo formato JSON da API.
+                // Tratamento de erros.
                 .exceptionHandling(erros -> erros
+
                         .authenticationEntryPoint((request, response, erro) ->
                                 escreverErro(
                                         response,
@@ -104,6 +121,7 @@ public class SecurityConfiguration {
                                         "Autenticação necessária. Faça login novamente."
                                 )
                         )
+
                         .accessDeniedHandler((request, response, erro) ->
                                 escreverErro(
                                         response,
@@ -113,7 +131,7 @@ public class SecurityConfiguration {
                         )
                 )
 
-                // Executa o filtro JWT antes do filtro padrão de autenticação.
+                // Filtro JWT.
                 .addFilterBefore(
                         securityFilter,
                         UsernamePasswordAuthenticationFilter.class
@@ -122,7 +140,7 @@ public class SecurityConfiguration {
                 .build();
     }
 
-    // Escreve um erro em JSON: { "status": 401, "mensagem": "..." }.
+    // Retorna erros em formato JSON.
     private static void escreverErro(
             HttpServletResponse response,
             int status,
@@ -131,55 +149,66 @@ public class SecurityConfiguration {
 
         response.setStatus(status);
         response.setContentType("application/json;charset=UTF-8");
+
         response.getWriter().write(
-                "{\"status\":" + status + ",\"mensagem\":\"" + mensagem + "\"}"
+                "{\"status\":" + status +
+                ",\"mensagem\":\"" + mensagem + "\"}"
         );
     }
 
-    // Define quais origens (front-ends) podem chamar a API.
+    // Configuração CORS.
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
             @Value("${app.cors.origens}") String[] origens
     ) {
 
         CorsConfiguration configuracao = new CorsConfiguration();
+
         configuracao.setAllowedOrigins(Arrays.asList(origens));
+
         configuracao.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
+
         configuracao.setAllowedHeaders(List.of("*"));
 
-        UrlBasedCorsConfigurationSource fonte = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource fonte =
+                new UrlBasedCorsConfigurationSource();
+
         fonte.registerCorsConfiguration("/**", configuracao);
 
         return fonte;
     }
 
-    // Define o algoritmo utilizado para proteger as senhas.
+    // Proteção de senhas.
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Localiza o usuário pelo e-mail durante o login.
+    // Localização de usuários pelo e-mail.
     @Bean
     public UserDetailsService userDetailsService(
             UsuarioRepository usuarioRepository
     ) {
 
         return email -> usuarioRepository.findByEmail(email)
+
                 .map(usuario ->
                         User.withUsername(usuario.getEmail())
                                 .password(usuario.getSenha())
                                 .roles(usuario.getRole().name())
                                 .build()
                 )
+
                 .orElseThrow(() ->
-                        new UsernameNotFoundException("Usuário não encontrado.")
+                        new UsernameNotFoundException(
+                                "Usuário não encontrado."
+                        )
                 );
     }
 
-    // Disponibiliza o gerenciador de autenticação.
+    // Gerenciador de autenticação.
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration

@@ -1,0 +1,152 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Serif Display', sans-serif;
+    background-color: #eeb2fd;
+    color: #4a0157;
+}
+
+/* LINKS */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    background-color: #FFFFFF;
+    color: #430351;
+    padding: 18px 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #eec9f7;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icone-logo {
+    width: 43px;
+    height: 43px;
+
+    background-color: #f0ccf9;
+    color: #7c0295;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icone-logo svg {
+    width: 25px;
+    height: 25px;
+}
+
+.logo strong {
+    display: block;
+    font-size: 18px;
+    color: #7c0295;
+}
+
+.logo small {
+    display: block;
+    margin-top: 3px;
+    color: #ce30f6;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* NAVEGAÇÃO */
+
+.cabecalho nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.cabecalho nav a {
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.cabecalho nav a:hover,
+.cabecalho nav .link-ativo {
+    color: #ce30f6;
+}
+
+/* BOTÕES */
+
+.botao-nav {
+    background-color: #a002c8;;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+}
+
+
+.botao-principal {
+    background-color: #eec0f9;
+    color: #a002c8;
+    padding: 12px 22px;
+    border-radius: 8px;
+
+    display: inline-block;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.botao-nav:hover {
+    background-color: #701587;
+    transform: translateY(-2px);
+}
+
+.botao-principal:hover {
+    background-color: #c055db;
+    transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+
+footer {
+    background-color: #FFFFFF;
+    color: #c98fde;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    border-top: 1px solid #DCE6F0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .cabecalho nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

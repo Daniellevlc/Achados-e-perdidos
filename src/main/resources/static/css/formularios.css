@@ -1,0 +1,348 @@
+
+/* PÁGINAS DE FORMULÁRIO */
+
+.pagina-formulario {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* CAIXA DO FORMULÁRIO */
+
+.formulario-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(74, 1, 87, 0.10);
+}
+
+/* TÍTULO */
+
+.titulo-formulario {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-formulario h1 {
+    margin: 12px 0;
+}
+
+/* CAMPOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+    padding: 13px;
+    border: 1px solid #d8b5e2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: #a002c8;
+}
+
+/* BOTÃO */
+
+.botao-formulario {
+    width: 100%;
+    padding: 14px;
+    background-color: #a002c8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* TEXTO INFERIOR */
+
+.texto-alternativo {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.texto-alternativo a {
+    color: #a002c8;
+    font-weight: bold;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .formulario-container {
+        padding: 28px 22px;
+    }
+}
+
+/* ESCONDER CAMPOS COM O ATRIBUTO HIDDEN */
+
+#campoContato[hidden] {
+    display: none !important;
+}
+
+/* FONTE APENAS NOS CAMPOS DE RESPOSTA */
+
+.pagina-formulario input,
+.pagina-formulario textarea,
+.pagina-formulario select {
+    font-family: Arial, sans-serif;
+}
+
+
+/* =================================
+   PÁGINA MEUS ANÚNCIOS
+================================= */
+
+.pagina-anuncios {
+    min-height: 75vh;
+    padding: 55px 8%;
+}
+
+/* INTRODUÇÃO */
+
+.introducao-anuncios {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.introducao-anuncios h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.introducao-anuncios p {
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* LISTA */
+
+.secao-anuncios {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.titulo-lista {
+    margin-bottom: 25px;
+}
+
+.titulo-lista h2 {
+    margin-bottom: 8px;
+}
+
+/* CARTÕES */
+
+.lista-meus-anuncios {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.cartao-anuncio {
+    display: flex;
+    gap: 25px;
+    padding: 22px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(74, 1, 87, 0.10);
+}
+
+/* IMAGEM */
+
+.imagem-anuncio {
+    width: 180px;
+    min-width: 180px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-anuncio {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.sem-foto {
+    width: 100%;
+    height: 180px;
+    background-color: #f8eafa;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a002c8;
+}
+
+/* INFORMAÇÕES */
+
+.informacoes-anuncio {
+    flex: 1;
+    min-width: 0;
+}
+
+.cabecalho-anuncio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cabecalho-anuncio h3 {
+    font-size: 22px;
+}
+
+.descricao-anuncio {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.detalhes-anuncio {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* ETIQUETAS DE STATUS */
+
+.etiqueta-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status-andamento {
+    background-color: #eee0ff;
+    color: #7522a0;
+}
+
+.status-entregue {
+    background-color: #dcf5e4;
+    color: #247a40;
+}
+
+.status-descartado {
+    background-color: #ffe2e2;
+    color: #a32d2d;
+}
+
+/* GERENCIAMENTO */
+
+.gerenciar-anuncio {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gerenciar-anuncio label {
+    font-weight: bold;
+}
+
+.seletor-status {
+    width: 100%;
+    max-width: 300px;
+    padding: 11px;
+    border: 1px solid #d8b5e2;
+    border-radius: 8px;
+    background-color: white;
+    color: #4a0157;
+}
+
+.botao-status {
+    width: fit-content;
+    padding: 11px 20px;
+    background-color: #a002c8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-status:hover {
+    background-color: #701587;
+}
+
+.botao-status:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.aviso-final {
+    color: #85528e;
+    font-size: 13px;
+}
+
+/* ESTADO VAZIO */
+
+.anuncios-vazios {
+    text-align: center;
+    padding: 45px 20px;
+    background-color: white;
+    border-radius: 15px;
+}
+
+.anuncios-vazios h3 {
+    margin-bottom: 12px;
+}
+
+.anuncios-vazios p {
+    margin-bottom: 25px;
+}
+
+/* MENSAGENS */
+
+.mensagem-lista {
+    text-align: center;
+    padding: 30px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    .pagina-anuncios {
+        padding: 35px 15px;
+    }
+
+    .cartao-anuncio {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .imagem-anuncio {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .detalhes-anuncio {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-anuncio {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}

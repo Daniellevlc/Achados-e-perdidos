@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Achados e Perdidos | IFRN</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=DM Serif Display:wght@400&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="css/global.css">
+        <link rel="stylesheet" href="css/home.css">
+    </head>
+
+    <body>
+
+        <!-- CABEÇALHO -->
+        <header class="cabecalho">
+
+            <a href="index.html" class="logo">
+                <span class="icone-logo">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round">
+                        <circle cx="10.5" cy="10.5" r="6.5"/>
+                        <path d="m15.5 15.5 5 5"/>
+                    </svg>
+                </span>
+
+                <span>
+                    <strong>Achados e Perdidos</strong>
+                    <small>IFRN</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="index.html" class="link-ativo">Início</a>
+                <a href="login.html">Entrar</a>
+                <a href="cadastro.html" class="botao-nav">Cadastrar</a>
+                <a href="meus-anuncios.html" class="botao-nav">Meus anúncios</a>
+            </nav>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main>
+
+            <!-- BANNER DE APRESENTAÇÃO -->
+            <section class="destaque">
+
+                <div class="decoracao decoracao-1"></div>
+                <div class="decoracao decoracao-2"></div>
+
+                <div class="destaque-conteudo">
+
+                    <span class="subtitulo">
+                        SISTEMA DE ACHADOS E PERDIDOS
+                    </span>
+
+                    <h1>
+                        Perdeu ou encontrou algo?
+                        <span>Estamos aqui para ajudar!</span>
+                    </h1>
+
+                    <p>
+                        Consulte os objetos cadastrados no campus,
+                        encontre o que procura e ajude a devolver
+                        aquilo que alguém perdeu.
+                    </p>
+
+                    <a href="publicar.html" class="botao-principal">
+                        Cadastrar objeto
+                    </a>
+
+                </div>
+
+
+                <!-- PEQUENOS ELEMENTOS DECORATIVOS -->
+                <div class="detalhes-pixel">
+
+                    <img
+                        src="assets/imagens/lupa_pixel.png"
+                        alt="lupa"
+                        class="pixel-lupa"
+                    >
+
+                    <img
+                        src="assets/imagens/diario_pixel.png"
+                        alt="diario"
+                        class="pixel-diario"
+                    >
+
+                    <img
+                        src="assets/imagens/cadeado_pixel.png"
+                        alt="cadeado"
+                        class="pixel-cadeado"
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- ÁREA DE PESQUISA -->
+            <section class="conteudo">
+
+                <div class="titulo-secao">
+                    <span class="subtitulo">CONSULTA</span>
+                    <h2>Objetos cadastrados</h2>
+                    <p>Pesquise e encontre objetos registrados no sistema.</p>
+                </div>
+
+                <div class="pesquisa">
+
+                    <input
+                        type="text"
+                        id="campoPesquisa"
+                        placeholder="Digite o nome do objeto que procura..."
+                    >
+
+                    <button id="botaoPesquisar">
+                        Pesquisar
+                    </button>
+
+                </div>
+
+                <div id="listaObjetos" class="lista-objetos">
+                    <p>Carregando objetos...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RODAPÉ -->
+        <footer>
+            <p>Achados e Perdidos — IFRN</p>
+        </footer>
+
+
+        <!-- JAVASCRIPT -->
+        <script src="js/api.js"></script>
+        <script src="js/home.js"></script>
+
+    </body>
+
+</html>

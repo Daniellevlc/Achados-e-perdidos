@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meus anúncios | Achados e Perdidos</title>
+
+    <!-- Fonte original do projeto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS existente -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/formularios.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+
+            <span class="icone-logo">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+
+                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                    <path d="m15.5 15.5 5 5"/>
+
+                </svg>
+            </span>
+
+            <span>
+                <strong>Achados e Perdidos</strong>
+                <small>IFRN</small>
+            </span>
+
+        </a>
+
+      <nav>
+    <a href="index.html">Início</a>
+    <a href="publicar.html" class="botao-nav">Cadastrar</a>
+    <a href="meus-anuncios.html" class="link-ativo">
+        Meus anúncios
+    </a>
+</nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="pagina-anuncios">
+
+        <section class="introducao-anuncios">
+
+            <span class="subtitulo">
+                ÁREA DO USUÁRIO
+            </span>
+
+            <h1>Meus anúncios</h1>
+
+            <p>
+                Aqui você pode visualizar seus objetos cadastrados
+                e acompanhar a situação de cada anúncio.
+            </p>
+
+            <a href="publicar.html" class="botao-principal">
+                + Cadastrar novo objeto
+            </a>
+
+        </section>
+
+
+        <!-- LISTA DE ANÚNCIOS -->
+
+        <section class="secao-anuncios">
+
+            <div class="titulo-lista">
+
+                <h2>Objetos cadastrados</h2>
+
+                <p>
+                    Gerencie a situação dos seus anúncios.
+                </p>
+
+            </div>
+
+
+            <!-- OS ANÚNCIOS SERÃO INSERIDOS PELO JAVASCRIPT -->
+
+            <div id="listaMeusAnuncios" class="lista-meus-anuncios">
+
+                <p class="mensagem-lista">
+                    Carregando seus anúncios...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <p>Achados e Perdidos — IFRN</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/meus-anuncios.js"></script>
+
+</body>
+
+</html>

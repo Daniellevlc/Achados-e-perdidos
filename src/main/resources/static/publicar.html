@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Publicar objeto | Achados e Perdidos</title>
+
+    <!-- Fonte do projeto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS já existente no projeto -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/formularios.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+
+            <span class="icone-logo">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+
+                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                    <path d="m15.5 15.5 5 5"/>
+
+                </svg>
+            </span>
+
+            <span>
+                <strong>Achados e Perdidos</strong>
+                <small>IFRN</small>
+            </span>
+
+        </a>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="login.html">Entrar</a>
+            <a href="meus-anuncios.html" class="botao-nav">Meus anúncios</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="pagina-formulario">
+
+        <section class="formulario-container">
+
+            <!-- TÍTULO -->
+
+            <div class="titulo-formulario">
+
+                <span class="subtitulo">ACHADOS E PERDIDOS — IFRN</span>
+
+                <h1>Cadastrar objeto</h1>
+
+                <p>
+                    Encontrou algum objeto perdido?
+                    Preencha as informações abaixo para ajudar
+                    alguém a recuperá-lo.
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+          <form id="formPublicar" enctype="multipart/form-data">
+
+                <!-- OBJETO -->
+
+                <div class="campo">
+
+                    <label for="objeto">Objeto</label>
+
+                    <input
+                        type="text"
+                        id="objeto"
+                        name="objeto"
+                        placeholder="Digite o nome do objeto"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESCRIÇÃO -->
+
+                <div class="campo">
+
+                    <label for="descricao">Descrição do objeto</label>
+
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="4"
+                        placeholder="Descreva as características do objeto"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+<!-- FOTO DO OBJETO -->
+
+<div class="campo">
+
+    <label for="fotoObjeto">Foto do objeto</label>
+
+    <input
+        type="file"
+        id="fotoObjeto"
+        name="fotoObjeto"
+        accept="image/*"
+        required
+    >
+
+    <small>Envie uma foto para facilitar a identificação do objeto.</small>
+
+</div>
+
+
+
+                <!-- LOCAL ONDE FOI ENCONTRADO -->
+
+                <div class="campo">
+
+                    <label for="localEncontrado">
+                        Local onde foi encontrado
+                    </label>
+
+                    <input
+                        type="text"
+                        id="localEncontrado"
+                        name="localEncontrado"
+                        placeholder="Informe onde encontrou o objeto"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DATA -->
+
+                <div class="campo">
+
+                    <label for="dataEncontrado">
+                        Data em que foi encontrado
+                    </label>
+
+                    <input
+                        type="date"
+                        id="dataEncontrado"
+                        name="dataEncontrado"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- LOCAL DE DEVOLUÇÃO -->
+
+                <div class="campo">
+
+                    <label for="localEntrega">
+                        Local de devolução
+                    </label>
+
+                    <select
+                        id="localEntrega"
+                        name="localEntrega"
+                        required
+                    >
+
+                        <option value="" selected disabled>
+                            Selecione uma opção
+                        </option>
+
+                        <option value="COMIGO">
+                            Comigo
+                        </option>
+
+                        <option value="APOIO">
+                            APOIO Acadêmico
+                        </option>
+
+                    </select>
+
+                </div>
+
+<!-- MEIO DE CONTATO -->
+
+<div class="campo" id="campoContato" hidden>
+
+    <label for="contato">
+        Meio de contato
+    </label>
+
+    <input
+        type="text"
+        id="contato"
+        name="contato"
+        placeholder="Digite seu @ ou número de telefone"
+        required
+    >
+
+</div>
+
+
+                <!-- BOTÃO DE CADASTRO -->
+
+                <button
+                    type="submit"
+                    class="botao-formulario"
+                >
+                    Cadastrar objeto
+                </button>
+
+                <p id="mensagem"></p>
+
+            </form>
+
+
+            <!-- VOLTAR -->
+
+            <p class="texto-alternativo">
+                <a href="index.html">Voltar para o início</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <p>Achados e Perdidos — IFRN</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/publicar.js"></script>
+
+</body>
+</html>

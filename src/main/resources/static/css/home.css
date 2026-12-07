@@ -1,0 +1,240 @@
+
+/* DESTAQUE PRINCIPAL */
+
+.destaque {
+    background: linear-gradient(135deg, #8b16b6, #56017b);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.destaque h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.destaque p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #eee2f0;
+}
+
+.botao-principal {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    width: 85%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.conteudo h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #44104e;
+}
+
+/* BARRA DE PESQUISA */
+
+.pesquisa {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.pesquisa input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #965ca2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.pesquisa input:focus {
+    border-color: #c800ff;
+}
+
+.pesquisa button {
+    background-color: #cc00ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pesquisa button:hover {
+    background-color:#cc00ff;
+}
+
+/* LISTA DE OBJETOS */
+
+.lista-objetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+/* CARDS DOS OBJETOS */
+
+.card-objeto {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.card-objeto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card-objeto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 20px;
+}
+
+.card-conteudo h3 {
+    color: #42104e;
+    margin-bottom: 10px;
+}
+
+.card-conteudo p {
+    color: #d094e7;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.tipo-objeto {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background-color: #f8dbfe;
+    color: #a61dd8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cabecalho nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .destaque {
+        padding: 65px 20px;
+    }
+
+    .destaque h1 {
+        font-size: 29px;
+    }
+
+    .pesquisa {
+        flex-direction: column;
+    }
+
+    .pesquisa button {
+        padding: 14px;
+    }
+
+    .conteudo {
+        width: 90%;
+    }
+}
+
+/* ÍCONES PERSONALIZADOS */
+
+.detalhes-pixel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 35px auto 0;
+}
+
+.pixel-icone {
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 0.3s ease;
+}
+/* LUPA */
+
+.pixel-lupa {
+    width: 42px;
+    height: 40px;
+    transform: translateY(8px) rotate(-5deg);
+}
+
+/* DIÁRIO */
+
+.pixel-diario {
+    width: 42px;
+    height: 46px;
+    transform: translateY(8px);
+}
+
+/* CADEADO */
+
+.pixel-cadeado {
+    width: 42px;
+    height: 42px;
+    transform: translateY(8px);
+}
+
+/* EFEITOS AO PASSAR O MOUSE */
+
+.pixel-lupa:hover {
+    transform: translateY(2px) scale(1.15);
+}
+
+.pixel-diario:hover {
+    transform: translateY(2px) scale(1.15);
+}
+
+.pixel-cadeado:hover {
+    transform: translateY(2px) scale(1.15);
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .detalhes-pixel {
+        gap: 22px;
+    }
+
+    .pixel-lupa {
+        width: 34px;
+        height: 34px;
+    }
+
+    .pixel-diario {
+        width: 52px;
+        height: 52px;
+    }
+
+    .pixel-cadeado {
+        width: 32px;
+        height: 40px;
+    }
+}
