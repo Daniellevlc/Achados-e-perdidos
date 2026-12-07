@@ -1,8 +1,11 @@
-# Achados e Perdidos — API
+[README.md](https://github.com/user-attachments/files/35994153/README.md)
+# Achados e Perdidos
 
-API REST para anunciar objetos **perdidos** e **encontrados**. Projeto integrador.
+Sistema para anunciar objetos **perdidos** e **encontrados**. Projeto integrador.
 
-**Tecnologias:** Java 17, Spring Boot, Spring Security + JWT, Spring Data JPA, MySQL, Swagger.
+É composto por uma **API REST** (Spring Boot) e por um **front-end** simples (HTML, CSS e JavaScript) que fica na pasta `src/main/resources/static` e é servido pela própria aplicação.
+
+**Tecnologias:** Java 17, Spring Boot, Spring Security + JWT, Spring Data JPA, MySQL, Swagger, HTML, CSS e JavaScript.
 
 ## Como rodar
 
@@ -17,7 +20,7 @@ API REST para anunciar objetos **perdidos** e **encontrados**. Projeto integrado
 | `ADMIN_SENHA` | não | Senha do administrador (mínimo 8 caracteres) |
 | `ADMIN_NOME` | não | Nome do administrador (padrão: `Administrador`) |
 | `UPLOAD_DIR` | não | Pasta das fotos (padrão: `uploads`) |
-| `CORS_ORIGENS` | não | Endereços do front-end, separados por vírgula (padrão: `localhost` nas portas 3000, 5173 e 4200) |
+| `CORS_ORIGENS` | não | Endereços de front-end autorizados, separados por vírgula (padrão: `localhost` nas portas 3000, 5173 e 4200). Só é necessário quando o front-end é aberto **fora** do Spring, por exemplo com o Live Server do VS Code (`http://127.0.0.1:5500`). |
 
 3. Execute:
 
@@ -25,10 +28,28 @@ API REST para anunciar objetos **perdidos** e **encontrados**. Projeto integrado
 ./mvnw spring-boot:run
 ```
 
-O banco `achados_perdidos` é criado automaticamente. A API sobe em `http://localhost:8080`
-e a documentação (Swagger) fica em `http://localhost:8080/swagger-ui.html`.
+No Windows (PowerShell), use `.\mvnw.cmd spring-boot:run`.
+
+O banco `achados_perdidos` é criado automaticamente. Depois de iniciar:
+
+- **Site:** `http://localhost:8080/`
+- **Documentação da API (Swagger):** `http://localhost:8080/swagger-ui.html`
 
 Para rodar os testes: `./mvnw test` (não precisam de banco).
+
+## Front-end
+
+As páginas ficam em `src/main/resources/static` e acessam a API em `http://localhost:8080`. Se o endereço ou a porta da API mudar, altere a constante `API_URL` em `static/js/api.js`.
+
+| Página | Para que serve |
+|---|---|
+| `index.html` | Página inicial |
+| `cadastro.html` | Criar conta |
+| `login.html` | Entrar |
+| `publicar.html` | Cadastrar um objeto |
+| `meus-anuncios.html` | Ver os próprios anúncios e atualizar a situação |
+
+As páginas são públicas, mas os dados da API exigem login. O token JWT é guardado no navegador (`localStorage`) após o login ou o cadastro.
 
 ## Autenticação
 
@@ -69,7 +90,7 @@ O token vale por 2 horas. Quem se cadastra pela API é sempre `USER`; o `ADMIN` 
 
 ## Erros
 
-Todos os erros seguem o mesmo formato:
+Todos os erros da API seguem o mesmo formato:
 
 ```json
 { "status": 400, "mensagem": "A cor é obrigatória." }
@@ -80,13 +101,18 @@ Códigos usados: 400 (dados inválidos), 401 (sem login ou token inválido), 403
 ## Estrutura
 
 ```
-controller/   Recebem as requisições HTTP
-service/      Regras de negócio
-repository/   Acesso ao banco (Spring Data JPA)
-entity/       Tabelas (Usuario, Objeto)
-dto/          Objetos de entrada e saída da API
-enums/        Tipo, status, local de entrega e perfil
-security/     JWT, filtro de autenticação e regras de acesso
-exception/    Exceções e tratamento global de erros
-config/       Swagger e criação do admin inicial
+src/main/java/achadosperdidos/demo/
+  controller/   Recebem as requisições HTTP
+  service/      Regras de negócio
+  repository/   Acesso ao banco (Spring Data JPA)
+  entity/       Tabelas (Usuario, Objeto)
+  dto/          Objetos de entrada e saída da API
+  enums/        Tipo, status, local de entrega e perfil
+  security/     JWT, filtro de autenticação e regras de acesso
+  exception/    Exceções e tratamento global de erros
+  config/       Swagger e criação do admin inicial
+
+src/main/resources/
+  application.yaml   Configurações da aplicação
+  static/            Front-end (html, css, js e imagens)
 ```
