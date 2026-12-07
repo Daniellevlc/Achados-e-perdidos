@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35994153/README.md)
 # Achados e Perdidos
 
 Sistema para anunciar objetos **perdidos** e **encontrados**. Projeto integrador.
