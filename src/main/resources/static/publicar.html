@@ -142,6 +142,39 @@
                             required
                         ></textarea>
 
+<!-- COR DO OBJETO -->
+<div class="campo">
+    <label for="cor">Cor predominante</label>
+
+    <input
+        type="text"
+        id="cor"
+        name="cor"
+        placeholder="Ex.: Preto, azul, branco..."
+        maxlength="255"
+        required
+    >
+
+</div>
+
+<!-- CATEGORIA DO OBJETO -->
+<div class="campo">
+    <label for="categoria">Categoria</label>
+
+    <select id="categoria" name="categoria" required>
+        <option value="" selected disabled>
+            Selecione uma categoria
+        </option>
+
+        <option value="Material escolar">Material escolar</option>
+        <option value="Eletrônicos">Eletrônicos</option>
+        <option value="Documentos">Documentos</option>
+        <option value="Acessórios">Acessórios</option>
+        <option value="Roupas">Roupas</option>
+        <option value="Outros">Outros</option>
+    </select>
+</div>
+
                     </div>
 
 
@@ -211,27 +244,36 @@
                             Local de devolução
                         </label>
 
-                        <select
-                            id="localEntrega"
-                            name="localEntrega"
-                            required
-                        >
+                       
+<select id="localEntrega" name="localEntrega">
+    <option value="" selected disabled>
+        Selecione uma opção
+    </option>
 
-                            <option value="" selected disabled>
-                                Selecione uma opção
-                            </option>
+    <option value="APOIO">APOIO Acadêmico</option>
+    <option value="OUTRO">Outro</option>
+</select>
 
-                            <option value="OUTRO">
-                                Outro
-                            </option>
-
-                            <option value="APOIO">
-                                APOIO Acadêmico
-                            </option>
-
-                        </select>
 
                     </div>
+
+<!-- DESCRIÇÃO DO OUTRO LOCAL -->
+<div class="campo" id="campoOutroLocal" hidden>
+
+    <label for="outroLocal">
+        Informe o local de entrega
+    </label>
+
+    <input
+        type="text"
+        id="outroLocal"
+        name="outroLocal"
+        placeholder="Descreva onde o objeto está"
+        maxlength="255"
+    >
+
+</div>
+
 
 
                     <!-- NÚMERO PARA CONTATO -->

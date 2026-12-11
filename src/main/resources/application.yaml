@@ -36,8 +36,9 @@ app:
     dir: ${UPLOAD_DIR:uploads}
 
   # Endereços do front-end autorizados a acessar a API (separados por vírgula).
+ 
   cors:
-    origens: "${CORS_ORIGENS:http://localhost:3000,http://localhost:5173,http://localhost:4200}"
+    origens: "${CORS_ORIGENS:http://localhost:3000,http://localhost:5173,http://localhost:4200,http://localhost:5500,http://127.0.0.1:5500}"
 
   # Administrador criado automaticamente na primeira execução.
   # Se ADMIN_EMAIL ou ADMIN_SENHA não forem informados, nenhum admin é criado.
