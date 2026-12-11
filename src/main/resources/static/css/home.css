@@ -1,4 +1,3 @@
-
 /* DESTAQUE PRINCIPAL */
 
 .destaque {
@@ -237,4 +236,15 @@
         width: 32px;
         height: 40px;
     }
+}
+/* CARD SEM FOTO (PÁGINA INICIAL) */
+
+.sem-foto-home {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8dbfe;
+    color: #a61dd8;
+    font-size: 14px;
 }

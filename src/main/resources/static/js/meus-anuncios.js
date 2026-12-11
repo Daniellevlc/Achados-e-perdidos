@@ -1,4 +1,3 @@
-
 // ELEMENTO ONDE OS ANÚNCIOS SERÃO EXIBIDOS
 
 const listaAnuncios = document.getElementById("listaMeusAnuncios");
@@ -121,7 +120,7 @@ async function carregarAnuncios() {
             const foto = anuncio.fotos && anuncio.fotos.length > 0
                 ? `
                     <img
-                        src="${API_URL}/fotos/${encodeURIComponent(anuncio.fotos[0])}"
+                        src="${urlFoto(anuncio.fotos[0])}"
                         alt="Foto de ${escaparHTML(anuncio.nome)}"
                         class="foto-anuncio"
                     >
