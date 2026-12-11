@@ -346,3 +346,7 @@
     }
 
 }
+
+[hidden] {
+    display: none !important;
+}

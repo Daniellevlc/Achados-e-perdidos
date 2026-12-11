@@ -14,7 +14,7 @@
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400&display=swap"
             rel="stylesheet">
 
-        <!-- CSS já existente no projeto -->
+        <!-- CSS -->
         <link rel="stylesheet" href="css/global.css">
         <link rel="stylesheet" href="css/formularios.css">
 
@@ -40,7 +40,7 @@
                 </span>
 
                 <span>
-                    <strong>Achados e Perdidos</strong>
+                    <strong>Svoy: Achados e Perdidos</strong>
                     <small>IFRN</small>
                 </span>
 
@@ -61,8 +61,6 @@
 
             <section class="formulario-container">
 
-                <!-- TÍTULO -->
-
                 <div class="titulo-formulario">
 
                     <span class="subtitulo">ACHADOS E PERDIDOS — IFRN</span>
@@ -70,9 +68,9 @@
                     <h1>Cadastrar objeto</h1>
 
                     <p>
-                        Encontrou algum objeto perdido?
+                        Encontrou ou perdeu algum objeto?
                         Preencha as informações abaixo para ajudar
-                        alguém a recuperá-lo.
+                        na sua localização ou recuperação.
                     </p>
 
                 </div>
@@ -80,7 +78,38 @@
 
                 <!-- FORMULÁRIO -->
 
-            <form id="formPublicar" enctype="multipart/form-data">
+                <form id="formPublicar" enctype="multipart/form-data">
+
+                    <!-- TIPO DE ANÚNCIO -->
+
+                    <div class="campo">
+
+                        <label for="tipoObjeto">
+                            O que aconteceu com o objeto?
+                        </label>
+
+                        <select
+                            id="tipoObjeto"
+                            name="tipoObjeto"
+                            required
+                        >
+
+                            <option value="" selected disabled>
+                                Selecione uma opção
+                            </option>
+
+                            <option value="ENCONTRADO">
+                                Objeto encontrado
+                            </option>
+
+                            <option value="PERDIDO">
+                                Objeto perdido
+                            </option>
+
+                        </select>
+
+                    </div>
+
 
                     <!-- OBJETO -->
 
@@ -109,7 +138,6 @@
                             id="descricao"
                             name="descricao"
                             rows="4"
-                            maxlength="700"
                             placeholder="Descreva as características do objeto"
                             required
                         ></textarea>
@@ -117,87 +145,39 @@
                     </div>
 
 
-
-    <!-- COR -->
-
-    <div class="campo">
-
-        <label for="cor">Cor</label>
-
-        <input
-            type="text"
-            id="cor"
-            name="cor"
-            maxlength="255"
-            placeholder="Ex.: preta, azul, vermelha"
-            required
-        >
-
-    </div>
-
-
-    <!-- CATEGORIA -->
-
-    <div class="campo">
-
-        <label for="categoria">Categoria</label>
-
-        <input
-            type="text"
-            id="categoria"
-            name="categoria"
-            list="sugestoesCategoria"
-            maxlength="255"
-            placeholder="Ex.: Eletrônicos, Documentos, Roupas"
-            required
-        >
-
-        <datalist id="sugestoesCategoria">
-            <option value="Documentos">
-            <option value="Eletrônicos">
-            <option value="Roupas">
-            <option value="Material escolar">
-            <option value="Chaves">
-            <option value="Garrafas e marmitas">
-            <option value="Outros">
-        </datalist>
-
-    </div>
-
-
-    <!-- FOTO DO OBJETO -->
-
-    <div class="campo">
-
-        <label for="fotoObjeto">Foto do objeto</label>
-
-        <input
-            type="file"
-            id="fotoObjeto"
-            name="fotoObjeto"
-            accept="image/jpeg,image/png,image/webp"
-            required
-        >
-
-        <small>Envie uma foto para facilitar a identificação do objeto.</small>
-
-    </div>
-
-
-
-                    <!-- LOCAL ONDE FOI ENCONTRADO -->
+                    <!-- FOTO DO OBJETO -->
 
                     <div class="campo">
 
-                        <label for="localEncontrado">
+                        <label for="fotoObjeto">Foto do objeto</label>
+
+                        <input
+                            type="file"
+                            id="fotoObjeto"
+                            name="fotoObjeto"
+                            accept="image/*"
+                            required
+                        >
+
+                        <small>
+                            Envie uma foto para facilitar a identificação do objeto.
+                        </small>
+
+                    </div>
+
+
+                    <!-- LOCAL -->
+
+                    <div class="campo">
+
+                        <label for="localObjeto" id="labelLocal">
                             Local onde foi encontrado
                         </label>
 
                         <input
                             type="text"
-                            id="localEncontrado"
-                            name="localEncontrado"
-                            maxlength="200"
+                            id="localObjeto"
+                            name="localObjeto"
                             placeholder="Informe onde encontrou o objeto"
                             required
                         >
@@ -209,14 +189,14 @@
 
                     <div class="campo">
 
-                        <label for="dataEncontrado">
+                        <label for="dataObjeto" id="labelData">
                             Data em que foi encontrado
                         </label>
 
                         <input
                             type="date"
-                            id="dataEncontrado"
-                            name="dataEncontrado"
+                            id="dataObjeto"
+                            name="dataObjeto"
                             required
                         >
 
@@ -225,7 +205,7 @@
 
                     <!-- LOCAL DE DEVOLUÇÃO -->
 
-                    <div class="campo">
+                    <div class="campo" id="campoLocalEntrega">
 
                         <label for="localEntrega">
                             Local de devolução
@@ -241,8 +221,8 @@
                                 Selecione uma opção
                             </option>
 
-                            <option value="COMIGO">
-                                Comigo
+                            <option value="OUTRO">
+                                Outro
                             </option>
 
                             <option value="APOIO">
@@ -253,26 +233,45 @@
 
                     </div>
 
-    <!-- MEIO DE CONTATO -->
 
-    <div class="campo" id="campoContato" hidden>
+                    <!-- NÚMERO PARA CONTATO -->
 
-        <label for="contato">
-            Meio de contato
-        </label>
+                    <div class="campo" id="campoNumeroContato" hidden>
 
-        <input
-            type="text"
-            id="contato"
-            name="contato"
-            maxlength="150"
-            placeholder="Digite seu @ ou número de telefone"
-        >
+                        <label for="numeroContato">
+                            Número para contato
+                        </label>
 
-    </div>
+                        <input
+                            type="tel"
+                            id="numeroContato"
+                            name="numeroContato"
+                            placeholder="(00) 00000-0000"
+                            inputmode="tel"
+                        >
+
+                    </div>
 
 
-                    <!-- BOTÃO DE CADASTRO -->
+                    <!-- MEIO DE CONTATO -->
+
+                    <div class="campo" id="campoContato" hidden>
+
+                        <label for="contato">
+                            Meio de contato
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contato"
+                            name="contato"
+                            placeholder="Digite seu @ ou número de telefone"
+                        >
+
+                    </div>
+
+
+                    <!-- BOTÃO -->
 
                     <button
                         type="submit"
@@ -310,3 +309,4 @@
         <script src="js/publicar.js"></script>
 
     </body>
+</html>
