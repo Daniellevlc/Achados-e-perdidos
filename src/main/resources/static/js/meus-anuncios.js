@@ -176,6 +176,11 @@ async function carregarAnuncios() {
                         </p>
 
                         <p>
+                            <strong>Contato:</strong>
+                            ${escaparHTML(anuncio.contato || "não informado")}
+                        </p>
+
+                        <p>
                             <strong>Publicado em:</strong>
                             ${formatarData(anuncio.dataPublicacao)}
                         </p>

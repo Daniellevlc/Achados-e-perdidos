@@ -22,7 +22,8 @@ public record ObjetoRespostaDTO(
     LocalDateTime dataOcorrencia,
     LocalDateTime dataPublicacao,
     LocalEntrega localEntrega,
-    String outroLocal,
+    // Telefone ou @ para falar com quem publicou o anúncio.
+    String contato,
 
     // Caminhos das fotos, por exemplo "/fotos/uuid.jpg".
     List<String> fotos,

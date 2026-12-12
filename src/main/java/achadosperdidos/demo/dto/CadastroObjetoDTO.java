@@ -43,8 +43,9 @@ public record CadastroObjetoDTO(
     // Obrigatório quando o tipo é ENCONTRADO.
     LocalEntrega localEntrega,
 
-    // Obrigatório quando o local de entrega é OUTRO.
-    @Size(max = 255, message = "O outro local deve ter no máximo 255 caracteres.")
-    String outroLocal
+    // Telefone ou @ para contato (obrigatório em todo anúncio).
+    @NotBlank(message = "O meio de contato é obrigatório.")
+    @Size(max = 255, message = "O meio de contato deve ter no máximo 255 caracteres.")
+    String contato
 
 ) {}

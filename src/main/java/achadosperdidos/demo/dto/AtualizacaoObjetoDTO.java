@@ -44,7 +44,8 @@ public record AtualizacaoObjetoDTO(
 
     LocalEntrega localEntrega,
 
-    @Size(max = 255, message = "O outro local deve ter no máximo 255 caracteres.")
-    String outroLocal
+    @Pattern(regexp = "(?s).*\\S.*", message = "O meio de contato não pode ficar em branco.")
+    @Size(max = 255, message = "O meio de contato deve ter no máximo 255 caracteres.")
+    String contato
 
 ) {}

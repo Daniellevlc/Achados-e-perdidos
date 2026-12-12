@@ -109,6 +109,11 @@ async function carregarObjetos(termo = "") {
 
                         <p>Data: ${formatarData(objeto.dataOcorrencia)}</p>
 
+                        <p>
+                            <strong>Contato:</strong>
+                            ${escaparHTML(objeto.contato || "não informado")}
+                        </p>
+
                     </div>
 
                 </article>

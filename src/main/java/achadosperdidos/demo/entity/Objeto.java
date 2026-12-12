@@ -66,8 +66,9 @@ public class Objeto {
     @Enumerated(EnumType.STRING)
     private LocalEntrega localEntrega;
 
-    // Descrição do local quando localEntrega for OUTRO.
-    private String outroLocal;
+    // Meio de contato (telefone ou @) de quem publicou o anúncio.
+    @Column(length = 255)
+    private String contato;
 
     // Nomes dos arquivos das fotos (guardados na pasta de uploads).
     // O BatchSize evita uma consulta extra para cada objeto nas listagens.

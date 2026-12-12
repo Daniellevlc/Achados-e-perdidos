@@ -8,7 +8,6 @@ import achadosperdidos.demo.dto.ObjetoRespostaDTO;
 // Entidades e enums do sistema.
 import achadosperdidos.demo.entity.Objeto;
 import achadosperdidos.demo.entity.Usuario;
-import achadosperdidos.demo.enums.LocalEntrega;
 import achadosperdidos.demo.enums.StatusObjeto;
 import achadosperdidos.demo.enums.TipoObjeto;
 
@@ -78,7 +77,7 @@ public class ObjetoService {
         objeto.setTipo(dados.tipo());
         objeto.setDataOcorrencia(dados.dataOcorrencia());
         objeto.setLocalEntrega(dados.localEntrega());
-        objeto.setOutroLocal(aparar(dados.outroLocal()));
+        objeto.setContato(aparar(dados.contato()));
 
         // Todo anúncio começa com status PENDENTE.
         objeto.setStatus(StatusObjeto.PENDENTE);
@@ -173,8 +172,8 @@ public class ObjetoService {
         if (dados.localEntrega() != null) {
             objeto.setLocalEntrega(dados.localEntrega());
         }
-        if (dados.outroLocal() != null) {
-            objeto.setOutroLocal(aparar(dados.outroLocal()));
+        if (dados.contato() != null) {
+            objeto.setContato(aparar(dados.contato()));
         }
 
         // Valida o resultado final, considerando também os valores antigos.
@@ -301,14 +300,14 @@ public class ObjetoService {
         }
     }
 
-    // Valida o local de entrega e remove dados que não se aplicam.
+    // Valida o local de entrega.
     // - PERDIDO: não tem local de entrega.
-    // - ENCONTRADO: precisa de um local; se for OUTRO, precisa descrevê-lo.
+    // - ENCONTRADO: precisa informar onde o objeto foi deixado
+    //   (APOIO ou OUTRO; no caso de OUTRO, o contato indica com quem está).
     private void ajustarLocalEntrega(Objeto objeto) {
 
         if (objeto.getTipo() == TipoObjeto.PERDIDO) {
             objeto.setLocalEntrega(null);
-            objeto.setOutroLocal(null);
             return;
         }
 
@@ -316,18 +315,6 @@ public class ObjetoService {
             throw new RegraNegocioException(
                     "Informe onde o objeto foi deixado."
             );
-        }
-
-        if (objeto.getLocalEntrega() == LocalEntrega.OUTRO) {
-
-            if (objeto.getOutroLocal() == null
-                    || objeto.getOutroLocal().isBlank()) {
-                throw new RegraNegocioException("Informe qual é o outro local.");
-            }
-
-        } else {
-            // O campo "outro local" só faz sentido quando o local é OUTRO.
-            objeto.setOutroLocal(null);
         }
     }
 
@@ -354,7 +341,7 @@ public class ObjetoService {
                 objeto.getDataOcorrencia(),
                 objeto.getDataPublicacao(),
                 objeto.getLocalEntrega(),
-                objeto.getOutroLocal(),
+                objeto.getContato(),
                 fotos,
                 objeto.getUsuario().getId(),
                 objeto.getUsuario().getNome()

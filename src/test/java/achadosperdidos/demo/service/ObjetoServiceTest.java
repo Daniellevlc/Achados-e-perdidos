@@ -73,6 +73,7 @@ class ObjetoServiceTest {
         objeto.setStatus(status);
         objeto.setDataOcorrencia(LocalDateTime.now().minusDays(1));
         objeto.setUsuario(criarUsuario(DONO));
+        objeto.setContato("(84) 99999-0000");
 
         if (tipo == TipoObjeto.ENCONTRADO) {
             objeto.setLocalEntrega(LocalEntrega.APOIO);
@@ -107,18 +108,22 @@ class ObjetoServiceTest {
     }
 
     @Test
-    void cadastrar_encontradoComOutroSemDescricao_lancaErro() {
+    void cadastrar_encontradoComOutro_guardaOContatoInformado() {
         when(usuarioRepository.findByEmail(DONO))
                 .thenReturn(Optional.of(criarUsuario(DONO)));
+        when(objetoRepository.save(any(Objeto.class)))
+                .thenAnswer(invocacao -> invocacao.getArgument(0));
 
         CadastroObjetoDTO dados = new CadastroObjetoDTO(
                 "Chave", "Chave de casa", "Prata", "Chaves",
                 TipoObjeto.ENCONTRADO, LocalDateTime.now().minusHours(1),
-                LocalEntrega.OUTRO, "   "
+                LocalEntrega.OUTRO, "  @maria  "
         );
 
-        assertThrows(RegraNegocioException.class,
-                () -> objetoService.cadastrar(dados, DONO));
+        ObjetoRespostaDTO resposta = objetoService.cadastrar(dados, DONO);
+
+        assertEquals(LocalEntrega.OUTRO, resposta.localEntrega());
+        assertEquals("@maria", resposta.contato());
     }
 
     @Test
@@ -131,13 +136,14 @@ class ObjetoServiceTest {
         CadastroObjetoDTO dados = new CadastroObjetoDTO(
                 "Carteira", "Carteira preta", "Preta", "Carteiras",
                 TipoObjeto.PERDIDO, LocalDateTime.now().minusHours(2),
-                LocalEntrega.APOIO, null
+                LocalEntrega.APOIO, "(84) 99999-0000"
         );
 
         ObjetoRespostaDTO resposta = objetoService.cadastrar(dados, DONO);
 
         assertNull(resposta.localEntrega());
         assertEquals(StatusObjeto.PENDENTE, resposta.status());
+        assertEquals("(84) 99999-0000", resposta.contato());
     }
 
     // ---------- Pesquisa ----------
@@ -270,6 +276,23 @@ class ObjetoServiceTest {
                 () -> objetoService.atualizar(10L, dados, DONO, false));
 
         verify(objetoRepository, never()).save(any());
+    }
+
+    @Test
+    void atualizar_alteraOContatoSemMexerNoRestante() {
+        Objeto objeto = criarObjeto(TipoObjeto.PERDIDO, StatusObjeto.PENDENTE);
+        when(objetoRepository.findById(10L)).thenReturn(Optional.of(objeto));
+        when(objetoRepository.save(any(Objeto.class)))
+                .thenAnswer(invocacao -> invocacao.getArgument(0));
+
+        AtualizacaoObjetoDTO dados = new AtualizacaoObjetoDTO(
+                null, null, null, null, null, null, null, null, " @novo "
+        );
+
+        ObjetoRespostaDTO resposta = objetoService.atualizar(10L, dados, DONO, false);
+
+        assertEquals("@novo", resposta.contato());
+        assertEquals("Mochila", resposta.nome());
     }
 
     // ---------- Exclusão ----------
