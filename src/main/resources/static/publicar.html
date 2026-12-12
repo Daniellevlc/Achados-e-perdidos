@@ -211,7 +211,7 @@
                             type="text"
                             id="localObjeto"
                             name="localObjeto"
-                            placeholder="Informe onde encontrou o objeto"
+                            placeholder="Informe onde estava o objeto"
                             required
                         >
 
@@ -234,6 +234,18 @@
                         >
 
                     </div>
+                    <script>
+    const campoData = document.getElementById("data");
+
+    if (campoData) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+        const dia = String(hoje.getDate()).padStart(2, "0");
+
+        campoData.max = `${ano}-${mes}-${dia}`;
+    }
+</script>
 
 
                     <!-- LOCAL DE DEVOLUÇÃO -->
@@ -257,61 +269,24 @@
 
                     </div>
 
-<!-- DESCRIÇÃO DO OUTRO LOCAL -->
-<div class="campo" id="campoOutroLocal" hidden>
+<!-- MEIO DE CONTATO -->
+<div class="campo" id="campoContato" hidden>
 
-    <label for="outroLocal">
-        Informe o local de entrega
-    </label>
+    <label for="contato">Meio de contato</label>
 
     <input
         type="text"
-        id="outroLocal"
-        name="outroLocal"
-        placeholder="Descreva onde o objeto está"
+        id="contato"
+        name="contato"
+        placeholder="Digite seu telefone ou @"
         maxlength="255"
     >
 
+    <small>
+        Informe um número de telefone ou seu @ de uma rede social.
+    </small>
+
 </div>
-
-
-
-                    <!-- NÚMERO PARA CONTATO -->
-
-                    <div class="campo" id="campoNumeroContato" hidden>
-
-                        <label for="numeroContato">
-                            Número para contato
-                        </label>
-
-                        <input
-                            type="tel"
-                            id="numeroContato"
-                            name="numeroContato"
-                            placeholder="(00) 00000-0000"
-                            inputmode="tel"
-                        >
-
-                    </div>
-
-
-                    <!-- MEIO DE CONTATO -->
-
-                    <div class="campo" id="campoContato" hidden>
-
-                        <label for="contato">
-                            Meio de contato
-                        </label>
-
-                        <input
-                            type="text"
-                            id="contato"
-                            name="contato"
-                            placeholder="Digite seu @ ou número de telefone"
-                        >
-
-                    </div>
-
 
                     <!-- BOTÃO -->
 

@@ -8,9 +8,9 @@ const listaAnuncios = document.getElementById("listaMeusAnuncios");
 function traduzirStatus(status) {
 
     const statusTexto = {
-        PENDENTE: "Em andamento",
+        PENDENTE: "Pendente",
         DEVOLVIDO: "Entregue",
-        ENCERRADO: "Descartado"
+        ENCERRADO: "Encerrado"
     };
 
     return statusTexto[status] || status;
