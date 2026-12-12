@@ -61,8 +61,7 @@ tipoObjeto.addEventListener("change", function () {
             "Data em que foi perdido";
 
         // Objeto perdido não possui local de devolução.
-        campoLocalEntrega.hidden = true;
-        localEntrega.required = false;
+      
         localEntrega.value = "";
 
         campoContato.hidden = false;
