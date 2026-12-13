@@ -76,11 +76,18 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Anúncio criado",
-                    content = @Content(schema = @Schema(implementation = ObjetoRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ObjetoRespostaDTO.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos (campo obrigatório, data futura, ENCONTRADO sem local...)",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Campo obrigatório", value = "{\"status\": 400, \"mensagem\": \"A cor é obrigatória.\"}"),
+                                    @ExampleObject(name = "Encontrado sem local", value = "{\"status\": 400, \"mensagem\": \"Informe onde o objeto foi deixado.\"}"),
+                                    @ExampleObject(name = "Data futura", value = "{\"status\": 400, \"mensagem\": \"A data da ocorrência não pode estar no futuro.\"}")})),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}")))
     })
     @PostMapping
     public ResponseEntity<ObjetoRespostaDTO> cadastrar(
@@ -101,9 +108,11 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista de anúncios pendentes",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
+                    content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}")))
     })
     @GetMapping
     public ResponseEntity<List<ObjetoRespostaDTO>> listarTodos() {
@@ -118,9 +127,11 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista dos anúncios do usuário",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
+                    content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}")))
     })
     @GetMapping("/meus")
     public ResponseEntity<List<ObjetoRespostaDTO>> listarMeus(
@@ -137,11 +148,15 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Anúncios encontrados (lista vazia se nada combinar)",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
+                    content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = ObjetoRespostaDTO.class)))),
             @ApiResponse(responseCode = "400", description = "Parâmetro termo ausente",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 400, \"mensagem\": \"O parâmetro 'termo' é obrigatório.\"}"))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}")))
     })
     @GetMapping("/pesquisar")
     public ResponseEntity<List<ObjetoRespostaDTO>> pesquisar(
@@ -160,11 +175,15 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Anúncio encontrado",
-                    content = @Content(schema = @Schema(implementation = ObjetoRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ObjetoRespostaDTO.class))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "404", description = "Anúncio não encontrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Objeto não encontrado.\"}")))
     })
     @GetMapping("/{id}")
     public ResponseEntity<ObjetoRespostaDTO> buscarPorId(
@@ -198,15 +217,25 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Anúncio atualizado",
-                    content = @Content(schema = @Schema(implementation = ObjetoRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ObjetoRespostaDTO.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou anúncio já devolvido/encerrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Anúncio finalizado", value = "{\"status\": 400, \"mensagem\": \"Anúncios devolvidos ou encerrados não podem mais ser alterados.\"}"),
+                                    @ExampleObject(name = "Texto em branco", value = "{\"status\": 400, \"mensagem\": \"O nome não pode ficar em branco.\"}")})),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Sem permissão: só o dono do anúncio ou um administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}"))),
             @ApiResponse(responseCode = "404", description = "Anúncio não encontrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Objeto não encontrado.\"}")))
     })
     @PutMapping("/{id}")
     public ResponseEntity<ObjetoRespostaDTO> atualizar(
@@ -233,11 +262,17 @@ public class ObjetoController {
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Anúncio excluído"),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Sem permissão: só o dono do anúncio ou um administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}"))),
             @ApiResponse(responseCode = "404", description = "Anúncio não encontrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Objeto não encontrado.\"}")))
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(
@@ -259,17 +294,30 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Foto salva; devolve o anúncio atualizado",
-                    content = @Content(schema = @Schema(implementation = ObjetoRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ObjetoRespostaDTO.class))),
             @ApiResponse(responseCode = "400", description = "Arquivo ausente, formato inválido, limite de 5 fotos ou anúncio finalizado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Formato inválido", value = "{\"status\": 400, \"mensagem\": \"Formato de imagem inválido. Envie JPG, PNG ou WEBP.\"}"),
+                                    @ExampleObject(name = "Limite de fotos", value = "{\"status\": 400, \"mensagem\": \"Cada anúncio pode ter no máximo 5 fotos.\"}"),
+                                    @ExampleObject(name = "Anúncio finalizado", value = "{\"status\": 400, \"mensagem\": \"Anúncios devolvidos ou encerrados não podem mais ser alterados.\"}")})),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Sem permissão: só o dono do anúncio ou um administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}"))),
             @ApiResponse(responseCode = "404", description = "Anúncio não encontrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Objeto não encontrado.\"}"))),
             @ApiResponse(responseCode = "413", description = "Foto maior que 5 MB",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 413, \"mensagem\": \"A foto excede o tamanho máximo de 5 MB.\"}")))
     })
     @PostMapping(
             value = "/{id}/fotos",
@@ -299,15 +347,25 @@ public class ObjetoController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Foto removida; devolve o anúncio atualizado",
-                    content = @Content(schema = @Schema(implementation = ObjetoRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = ObjetoRespostaDTO.class))),
             @ApiResponse(responseCode = "400", description = "Anúncio já devolvido ou encerrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 400, \"mensagem\": \"Anúncios devolvidos ou encerrados não podem mais ser alterados.\"}"))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Sem permissão: só o dono do anúncio ou um administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}"))),
             @ApiResponse(responseCode = "404", description = "Anúncio ou foto não encontrados",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Anúncio inexistente", value = "{\"status\": 404, \"mensagem\": \"Objeto não encontrado.\"}"),
+                                    @ExampleObject(name = "Foto inexistente", value = "{\"status\": 404, \"mensagem\": \"Foto não encontrada neste anúncio.\"}")}))
     })
     @DeleteMapping("/{id}/fotos/{nomeArquivo}")
     public ResponseEntity<ObjetoRespostaDTO> removerFoto(

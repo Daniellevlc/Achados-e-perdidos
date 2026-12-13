@@ -12,6 +12,7 @@ import achadosperdidos.demo.service.AuthService;
 // Importações do Swagger e do Spring.
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -45,9 +46,13 @@ public class AuthController {
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Usuário criado, com o token na resposta",
-                    content = @Content(schema = @Schema(implementation = TokenDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenDTO.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou e-mail já cadastrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Senha curta", value = "{\"status\": 400, \"mensagem\": \"A senha deve ter entre 8 e 72 caracteres.\"}"),
+                                    @ExampleObject(name = "E-mail duplicado", value = "{\"status\": 400, \"mensagem\": \"Este e-mail já está cadastrado.\"}")}))
     })
     @PostMapping("/cadastro")
     public ResponseEntity<TokenDTO> cadastrar(
@@ -67,11 +72,17 @@ public class AuthController {
     @SecurityRequirements
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Login realizado, com o token na resposta",
-                    content = @Content(schema = @Schema(implementation = TokenDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenDTO.class))),
             @ApiResponse(responseCode = "400", description = "Dados inválidos",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "E-mail inválido", value = "{\"status\": 400, \"mensagem\": \"Informe um e-mail válido.\"}"),
+                                    @ExampleObject(name = "Senha ausente", value = "{\"status\": 400, \"mensagem\": \"A senha é obrigatória.\"}")})),
             @ApiResponse(responseCode = "401", description = "E-mail ou senha incorretos",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"E-mail ou senha incorretos.\"}")))
     })
     @PostMapping("/login")
     public ResponseEntity<TokenDTO> login(

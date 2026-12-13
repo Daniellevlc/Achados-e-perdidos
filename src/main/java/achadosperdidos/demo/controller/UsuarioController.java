@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -39,9 +40,11 @@ public class UsuarioController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Dados do usuário logado",
-                    content = @Content(schema = @Schema(implementation = UsuarioRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = UsuarioRespostaDTO.class))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}")))
     })
     @GetMapping("/me")
     public ResponseEntity<UsuarioRespostaDTO> meusDados(
@@ -59,11 +62,15 @@ public class UsuarioController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Lista de usuários",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = UsuarioRespostaDTO.class)))),
+                    content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = UsuarioRespostaDTO.class)))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Acesso restrito ao administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}")))
     })
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> listarTodos() {
@@ -77,13 +84,19 @@ public class UsuarioController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Usuário encontrado",
-                    content = @Content(schema = @Schema(implementation = UsuarioRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = UsuarioRespostaDTO.class))),
             @ApiResponse(responseCode = "401", description = "Não autenticado: token ausente, inválido ou expirado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 401, \"mensagem\": \"Autenticação necessária. Faça login novamente.\"}"))),
             @ApiResponse(responseCode = "403", description = "Acesso restrito ao administrador",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class))),
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 403, \"mensagem\": \"Você não tem autorização para realizar esta ação.\"}"))),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Usuário não encontrado.\"}")))
     })
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioRespostaDTO> buscarPorId(

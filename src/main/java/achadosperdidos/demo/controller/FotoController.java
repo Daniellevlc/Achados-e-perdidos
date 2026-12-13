@@ -6,6 +6,7 @@ import achadosperdidos.demo.service.FotoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -42,7 +43,9 @@ public class FotoController {
             @ApiResponse(responseCode = "200", description = "Imagem",
                     content = @Content(mediaType = "image/*", schema = @Schema(type = "string", format = "binary"))),
             @ApiResponse(responseCode = "404", description = "Foto não encontrada",
-                    content = @Content(schema = @Schema(implementation = ErroRespostaDTO.class)))
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = ErroRespostaDTO.class),
+                            examples = @ExampleObject(name = "Exemplo", value = "{\"status\": 404, \"mensagem\": \"Foto não encontrada.\"}")))
     })
     @GetMapping("/{nome}")
     public ResponseEntity<Resource> buscar(
