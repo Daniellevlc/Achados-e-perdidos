@@ -125,8 +125,8 @@ formulario.addEventListener("submit", async function (evento) {
     const data =
         document.getElementById("dataObjeto").value;
 
-    const arquivo =
-        document.getElementById("fotoObjeto").files[0];
+    const arquivos =
+        Array.from(document.getElementById("fotoObjeto").files);
 
     const meioContato = contato.value.trim();
 
@@ -140,10 +140,32 @@ formulario.addEventListener("submit", async function (evento) {
         return;
     }
 
-    if (!arquivo) {
+    // Limites iguais aos da API: até 5 fotos de 5 MB cada.
+    const MAX_FOTOS = 5;
+    const MAX_TAMANHO = 5 * 1024 * 1024;
+
+    if (arquivos.length === 0) {
 
         mensagem.textContent =
-            "Selecione uma foto do objeto.";
+            "Selecione pelo menos uma foto do objeto.";
+
+        mensagem.style.color = "#c0392b";
+        return;
+    }
+
+    if (arquivos.length > MAX_FOTOS) {
+
+        mensagem.textContent =
+            "Envie no máximo 5 fotos.";
+
+        mensagem.style.color = "#c0392b";
+        return;
+    }
+
+    if (arquivos.some((foto) => foto.size > MAX_TAMANHO)) {
+
+        mensagem.textContent =
+            "Cada foto deve ter no máximo 5 MB.";
 
         mensagem.style.color = "#c0392b";
         return;
@@ -205,6 +227,9 @@ formulario.addEventListener("submit", async function (evento) {
 
     };
 
+    // Guarda o ID do anúncio criado, para desfazer o cadastro se as fotos falharem.
+    let idObjeto = null;
+
     try {
 
         // ETAPA 1: CADASTRAR O OBJETO.
@@ -218,7 +243,7 @@ formulario.addEventListener("submit", async function (evento) {
 
         });
 
-        const idObjeto = resposta.id;
+        idObjeto = resposta.id;
 
         if (!idObjeto) {
 
@@ -227,22 +252,25 @@ formulario.addEventListener("submit", async function (evento) {
             );
         }
 
-        // ETAPA 2: ENVIAR A FOTO.
+        // ETAPA 2: ENVIAR AS FOTOS (uma requisição para cada foto).
 
-        mensagem.textContent =
-            "Objeto cadastrado! Enviando fotografia...";
+        for (let i = 0; i < arquivos.length; i++) {
 
-        const formularioFoto = new FormData();
+            mensagem.textContent =
+                `Objeto cadastrado! Enviando foto ${i + 1} de ${arquivos.length}...`;
 
-        formularioFoto.append("arquivo", arquivo);
+            const formularioFoto = new FormData();
 
-        await api.requisicao(
-            `/objetos/${idObjeto}/fotos`,
-            {
-                method: "POST",
-                body: formularioFoto
-            }
-        );
+            formularioFoto.append("arquivo", arquivos[i]);
+
+            await api.requisicao(
+                `/objetos/${idObjeto}/fotos`,
+                {
+                    method: "POST",
+                    body: formularioFoto
+                }
+            );
+        }
 
         // SUCESSO.
 
@@ -270,8 +298,30 @@ formulario.addEventListener("submit", async function (evento) {
 
     } catch (erro) {
 
+        // Se o anúncio foi criado mas alguma foto falhou, desfaz o cadastro
+        // para não ficar um anúncio incompleto.
+        let anuncioRemovido = false;
+
+        if (idObjeto) {
+
+            try {
+
+                await api.requisicao(`/objetos/${idObjeto}`, {
+                    method: "DELETE"
+                });
+
+                anuncioRemovido = true;
+
+            } catch (erroExclusao) {
+                // Se não der para excluir, o anúncio continua em "Meus anúncios".
+            }
+        }
+
         mensagem.textContent =
-            erro.message || "Não foi possível publicar o objeto.";
+            (erro.message || "Não foi possível publicar o objeto.") +
+            (anuncioRemovido
+                ? " O anúncio não foi publicado. Tente novamente."
+                : "");
 
         mensagem.style.color = "#c0392b";
 
