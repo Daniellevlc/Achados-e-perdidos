@@ -83,7 +83,7 @@ O token vale por 2 horas. Quem se cadastra pela API é sempre `USER`; o `ADMIN` 
 ## Regras do sistema
 
 - **Cadastrar um anúncio:** `tipo` é `PERDIDO` ou `ENCONTRADO`, e o `contato` (telefone ou @) é obrigatório em todo anúncio. Ele aparece no anúncio para os usuários logados. Se for `ENCONTRADO`, informe também `localEntrega` (`APOIO` ou `OUTRO`); no caso de `OUTRO`, o contato serve para combinar a devolução. Para `PERDIDO`, o local é ignorado.
-- **Fotos:** primeiro crie o anúncio, depois envie cada foto em `POST /objetos/{id}/fotos`. Aceita JPG, PNG e WEBP, até 5 MB cada, no máximo 5 por anúncio. O anúncio devolve as fotos como `"/fotos/<arquivo>"`.
+- **Fotos:** primeiro crie o anúncio, depois envie cada foto em `POST /objetos/{id}/fotos`. Aceita JPG, PNG e WEBP, até 5 MB cada. O anúncio devolve as fotos como `"/fotos/<arquivo>"`.
 - **Status:** todo anúncio nasce `PENDENTE`. O dono ou o admin muda para `DEVOLVIDO` ou `ENCERRADO` enviando `{ "status": "DEVOLVIDO" }` no `PUT /objetos/{id}`.
 - **Anúncio finalizado:** `DEVOLVIDO` e `ENCERRADO` não podem mais ser editados (só excluídos) e deixam de aparecer nas listagens e na pesquisa. Dono e admin continuam vendo por `/objetos/meus` e `/objetos/{id}`.
 
