@@ -116,15 +116,12 @@ async function carregarAnuncios() {
                 status === "DEVOLVIDO" ||
                 status === "ENCERRADO";
 
-            // Exibe a primeira foto cadastrada, se existir.
+            // Exibe as fotos cadastradas (carrossel quando há mais de uma).
             const foto = anuncio.fotos && anuncio.fotos.length > 0
-                ? `
-                    <img
-                        src="${urlFoto(anuncio.fotos[0])}"
-                        alt="Foto de ${escaparHTML(anuncio.nome)}"
-                        class="foto-anuncio"
-                    >
-                `
+                ? montarCarrossel(
+                    anuncio.fotos,
+                    `Foto de ${escaparHTML(anuncio.nome)}`
+                )
                 : `
                     <div class="sem-foto">
                         <span>Sem foto</span>

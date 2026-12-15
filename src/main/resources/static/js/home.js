@@ -83,8 +83,10 @@ async function carregarObjetos(termo = "") {
         listaObjetos.innerHTML = objetos.map(objeto => {
 
             const imagem = objeto.fotos && objeto.fotos.length > 0
-                ? `<img src="${urlFoto(objeto.fotos[0])}"
-                        alt="Foto de ${escaparHTML(objeto.nome)}">`
+                ? montarCarrossel(
+                    objeto.fotos,
+                    `Foto de ${escaparHTML(objeto.nome)}`
+                )
                 : `<div class="sem-foto-home">Sem foto</div>`;
 
             return `

@@ -121,6 +121,65 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+// CARROSSEL DE FOTOS
+// Monta o HTML das fotos de um anúncio. Com mais de uma foto, mostra setas
+// e um contador (1 / 3). O texto alternativo (altTexto) já deve vir escapado.
+function montarCarrossel(fotos, altTexto) {
+
+    const imagens = fotos.map((foto, i) =>
+        `<img src="${urlFoto(foto)}" alt="${altTexto} (foto ${i + 1})">`
+    ).join("");
+
+    if (fotos.length === 1) {
+        return `
+            <div class="carrossel">
+                <div class="carrossel-faixa">${imagens}</div>
+            </div>`;
+    }
+
+    return `
+        <div class="carrossel">
+            <div class="carrossel-faixa">${imagens}</div>
+            <button type="button" class="carrossel-seta carrossel-anterior"
+                    onclick="moverCarrossel(this, -1)"
+                    aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="carrossel-seta carrossel-proximo"
+                    onclick="moverCarrossel(this, 1)"
+                    aria-label="Próxima foto">&#8250;</button>
+            <span class="carrossel-contador">1 / ${fotos.length}</span>
+        </div>`;
+}
+
+// Vai para a foto anterior (-1) ou a próxima (1). Depois da última, volta à primeira.
+function moverCarrossel(botao, direcao) {
+
+    const faixa = botao.parentElement.querySelector(".carrossel-faixa");
+    const total = faixa.children.length;
+    const atual = Math.round(faixa.scrollLeft / faixa.clientWidth);
+    const novo = (atual + direcao + total) % total;
+
+    faixa.scrollTo({ left: novo * faixa.clientWidth, behavior: "smooth" });
+}
+
+// Atualiza o contador quando a pessoa arrasta ou usa as setas.
+// (O evento "scroll" não "borbulha", por isso usamos a fase de captura.)
+document.addEventListener("scroll", (evento) => {
+
+    const faixa = evento.target;
+
+    if (!faixa.classList || !faixa.classList.contains("carrossel-faixa")) {
+        return;
+    }
+
+    const contador = faixa.parentElement.querySelector(".carrossel-contador");
+
+    if (contador) {
+        const posicao = Math.round(faixa.scrollLeft / faixa.clientWidth) + 1;
+        contador.textContent = `${posicao} / ${faixa.children.length}`;
+    }
+}, true);
+
+
 // DISPONIBILIZA AS FUNÇÕES PARA OS OUTROS ARQUIVOS.
 
 window.api = {
