@@ -89,6 +89,33 @@ async function requisicao(endpoint, opcoes = {}) {
 }
 
 
+// USUÁRIO LOGADO (nome, e-mail e perfil USER/ADMIN)
+// A chamada é feita uma vez por página e o resultado é reaproveitado.
+
+let promessaUsuario = null;
+
+function obterUsuarioAtual() {
+
+    if (!obterToken()) {
+        return Promise.resolve(null);
+    }
+
+    if (!promessaUsuario) {
+        promessaUsuario = requisicao("/usuarios/me").catch(() => null);
+    }
+
+    return promessaUsuario;
+}
+
+// Informa se o usuário logado tem o perfil de administrador.
+async function ehAdmin() {
+
+    const usuario = await obterUsuarioAtual();
+
+    return !!usuario && usuario.role === "ADMIN";
+}
+
+
 // MENU: ESCONDE "ENTRAR" E "CADASTRAR" QUANDO O USUÁRIO ESTÁ LOGADO
 // E ACRESCENTA O BOTÃO "SAIR".
 
@@ -117,6 +144,22 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         menu.appendChild(sair);
+
+        // Para administradores, acrescenta o link do painel de administração.
+        ehAdmin().then(admin => {
+
+            if (!admin) return;
+
+            const painel = document.createElement("a");
+            painel.href = "admin.html";
+            painel.textContent = "Administração";
+
+            if (location.pathname.endsWith("admin.html")) {
+                painel.classList.add("link-ativo");
+            }
+
+            menu.insertBefore(painel, sair);
+        });
     }
 });
 
@@ -187,5 +230,7 @@ window.api = {
     salvarToken,
     obterToken,
     removerToken,
-    urlFoto
+    urlFoto,
+    obterUsuarioAtual,
+    ehAdmin
 };

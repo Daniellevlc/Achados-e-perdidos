@@ -224,3 +224,115 @@ footer {
     color: white;
     font-size: 12px;
 }
+
+
+/* ÁREA DO ADMINISTRADOR */
+
+/* Botões de gerenciamento nos cartões da página inicial (só para ADMIN) */
+
+.acoes-admin {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px dashed #c055db;
+}
+
+.acoes-admin-titulo {
+    font-size: 13px;
+    color: #701587;
+    margin-bottom: 8px;
+}
+
+.acoes-admin-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.botao-admin {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #a002c8;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-admin:hover {
+    background-color: #701587;
+}
+
+.botao-admin-neutro {
+    background-color: #8a6f94;
+}
+
+.botao-admin-neutro:hover {
+    background-color: #6b5575;
+}
+
+.botao-admin-perigo {
+    background-color: #c0392b;
+}
+
+.botao-admin-perigo:hover {
+    background-color: #962d22;
+}
+
+.botao-admin:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Painel de administração (admin.html) */
+
+.campo-filtro {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #d9a6e6;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.tabela-rolavel {
+    overflow-x: auto;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(74, 1, 87, 0.10);
+}
+
+.tabela-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-usuarios th,
+.tabela-usuarios td {
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 1px solid #f1daf6;
+    color: #4a0157;
+}
+
+.tabela-usuarios th {
+    background-color: #f8eafa;
+}
+
+.etiqueta-perfil {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.perfil-admin {
+    background-color: #eec0f9;
+    color: #701587;
+}
+
+.perfil-usuario {
+    background-color: #f1f1f1;
+    color: #555;
+}

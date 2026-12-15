@@ -41,6 +41,44 @@ function formatarData(data) {
 }
 
 
+// BOTÕES DE ADMINISTRADOR
+// Só aparecem para quem tem o perfil ADMIN (a API também confere a permissão).
+
+function botoesAdmin(objeto) {
+
+    return `
+        <div class="acoes-admin">
+
+            <p class="acoes-admin-titulo">
+                Administração · publicado por
+                ${escaparHTML(objeto.nomeUsuario)}
+                (ID ${escaparHTML(objeto.usuarioId)})
+            </p>
+
+            <div class="acoes-admin-botoes">
+
+                <button type="button" class="botao-admin"
+                        data-acao="DEVOLVIDO" data-id="${objeto.id}">
+                    Marcar como entregue
+                </button>
+
+                <button type="button" class="botao-admin botao-admin-neutro"
+                        data-acao="ENCERRADO" data-id="${objeto.id}">
+                    Encerrar
+                </button>
+
+                <button type="button" class="botao-admin botao-admin-perigo"
+                        data-acao="EXCLUIR" data-id="${objeto.id}">
+                    Excluir
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+
 // CARREGAR OS OBJETOS (TODOS OU RESULTADO DA PESQUISA)
 
 async function carregarObjetos(termo = "") {
@@ -79,6 +117,9 @@ async function carregarObjetos(termo = "") {
             return;
         }
 
+        // Administradores veem os botões de gerenciamento em cada cartão.
+        const admin = await api.ehAdmin();
+
         // Cria um card para cada objeto.
         listaObjetos.innerHTML = objetos.map(objeto => {
 
@@ -116,6 +157,8 @@ async function carregarObjetos(termo = "") {
                             ${escaparHTML(objeto.contato || "não informado")}
                         </p>
 
+                        ${admin ? botoesAdmin(objeto) : ""}
+
                     </div>
 
                 </article>
@@ -130,6 +173,57 @@ async function carregarObjetos(termo = "") {
     }
 
 }
+
+
+// AÇÕES DO ADMINISTRADOR (um único "ouvinte" para todos os cartões)
+
+listaObjetos.addEventListener("click", async (evento) => {
+
+    const botao = evento.target.closest(".botao-admin");
+
+    if (!botao) return;
+
+    const id = botao.dataset.id;
+    const acao = botao.dataset.acao;
+
+    const avisos = {
+        DEVOLVIDO: "Marcar este anúncio como entregue? Depois disso ele não poderá mais ser alterado.",
+        ENCERRADO: "Encerrar este anúncio? Depois disso ele não poderá mais ser alterado.",
+        EXCLUIR: "Excluir este anúncio e as fotos dele? Essa ação não pode ser desfeita."
+    };
+
+    if (!confirm(avisos[acao])) return;
+
+    const textoOriginal = botao.textContent;
+
+    try {
+
+        botao.disabled = true;
+        botao.textContent = "Aguarde...";
+
+        if (acao === "EXCLUIR") {
+
+            await api.requisicao(`/objetos/${id}`, { method: "DELETE" });
+
+        } else {
+
+            await api.requisicao(`/objetos/${id}`, {
+                method: "PUT",
+                body: JSON.stringify({ status: acao })
+            });
+        }
+
+        // Atualiza a lista mantendo a pesquisa atual.
+        await carregarObjetos(campoPesquisa.value.trim());
+
+    } catch (erro) {
+
+        alert("Não foi possível concluir: " + erro.message);
+
+        botao.disabled = false;
+        botao.textContent = textoOriginal;
+    }
+});
 
 
 // EVENTOS DA PESQUISA

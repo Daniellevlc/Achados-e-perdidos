@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | Achados e Perdidos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/formularios.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <a href="index.html" class="logo">
+
+            <span class="icone-logo">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+
+                    <circle cx="10.5" cy="10.5" r="6.5"/>
+                    <path d="m15.5 15.5 5 5"/>
+
+                </svg>
+            </span>
+
+            <span>
+                <strong>Svoy: Achados e Perdidos</strong>
+                <small>IFRN</small>
+            </span>
+
+        </a>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="publicar.html" class="botao-nav">Cadastrar</a>
+            <a href="meus-anuncios.html">Meus anúncios</a>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="pagina-anuncios">
+
+        <section class="introducao-anuncios">
+
+            <span class="subtitulo">
+                ÁREA DO ADMINISTRADOR
+            </span>
+
+            <h1>Painel de administração</h1>
+
+            <p>
+                Consulte os usuários cadastrados. Para gerenciar anúncios
+                de outras pessoas (marcar como entregue, encerrar ou
+                excluir), use os botões que aparecem nos cartões da
+                página inicial.
+            </p>
+
+            <a href="index.html" class="botao-principal">
+                Ver anúncios
+            </a>
+
+        </section>
+
+
+        <section class="secao-anuncios">
+
+            <div class="titulo-lista">
+
+                <h2>Usuários cadastrados</h2>
+
+                <p id="resumoUsuarios">Carregando usuários...</p>
+
+            </div>
+
+            <input
+                type="search"
+                id="filtroUsuarios"
+                class="campo-filtro"
+                placeholder="Filtrar por nome ou e-mail..."
+            >
+
+            <div class="tabela-rolavel">
+
+                <table class="tabela-usuarios">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Perfil</th>
+                        </tr>
+                    </thead>
+
+                    <!-- AS LINHAS SERÃO INSERIDAS PELO JAVASCRIPT -->
+
+                    <tbody id="corpoUsuarios">
+                        <tr>
+                            <td colspan="4">Carregando...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <p>Achados e Perdidos — IFRN</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>
